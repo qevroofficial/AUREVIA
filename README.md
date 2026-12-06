@@ -34,3 +34,19 @@ AUREVIA is a fictional, self-initiated concept brand created for portfolio demon
 
 ## Image credits
 Photography is loaded from Unsplash image URLs. An internet connection is required for remote imagery and Google Fonts. Image pages and license details are available from [Unsplash luxury skincare photography](https://unsplash.com/s/photos/luxury-skincare).
+
+
+## Complete site map
+- Home: `index.html`
+- Shop and searchable concept catalogue: `shop.html`
+- Concept product detail: `product.html?item=glow`, `?item=cleanser`, or `?item=comfort`
+- Collection, story, craft and journal: `collection.html`, `about.html`, `craft.html`, `journal.html`
+- FAQ and contact: `faq.html`, `contact.html`
+- Shipping & returns, privacy and terms: `shipping.html`, `privacy.html`, `terms.html`
+- Local concept bag and wishlist demonstrations: `cart.html`, `wishlist.html`
+
+## Commerce and data integrity
+The three displayed objects remain fictional portfolio concepts. No prices, formulas, ingredients, sizes, directions, stock, medical claims, checkout, payment, orders or fulfilment are represented. Search, filtering, wishlist and concept bag are browser-local demonstrations only. Contact and newsletter forms do not transmit or store submissions. No backend or customer-data service is configured.
+
+## Search indexing
+The site publishes `sitemap.xml`; `robots.txt` points to the GitHub Pages sitemap URL.
