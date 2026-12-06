@@ -1,0 +1,21 @@
+/* AUREVIA Atelier Experience */
+(()=>{'use strict';
+const root=document.documentElement;
+const stored=(()=>{try{return localStorage.getItem('aurevia-theme')}catch(e){return null}})();
+const preferred=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+const setTheme=theme=>{root.dataset.theme=theme;try{localStorage.setItem('aurevia-theme',theme)}catch(e){};document.querySelectorAll('[data-theme-toggle]').forEach(btn=>{btn.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');btn.setAttribute('title',theme==='dark'?'Light mode':'Dark mode');btn.innerHTML=theme==='dark'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/></svg>'})};
+setTheme(stored||preferred);
+document.querySelectorAll('[data-theme-toggle]').forEach(btn=>btn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark')));
+const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
+if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}))}
+const targets=document.querySelectorAll('.section-kicker,.intro-grid,.intro-image-wrap,.value-card,.value-intro,.product-card,.quote-band blockquote,.ritual-image,.ritual-copy,.journal-grid article,.story-copy,.principle,.contact-form,.atelier-art,.atelier-copy,.ingredient-card,.faq-item,.newsletter');
+targets.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.1});targets.forEach(el=>observer.observe(el))}else targets.forEach(el=>el.classList.add('visible'));
+const progress=document.createElement('div');progress.className='reading-progress';document.body.appendChild(progress);
+const topBtn=document.createElement('button');topBtn.className='back-top';topBtn.type='button';topBtn.setAttribute('aria-label','Back to top');topBtn.textContent='↑';document.body.appendChild(topBtn);topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const onScroll=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%';topBtn.classList.toggle('visible',window.scrollY>650)};window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.querySelectorAll('[data-faq]').forEach(item=>{const btn=item.querySelector('.faq-question');if(btn)btn.addEventListener('click',()=>{const was=item.classList.contains('active');document.querySelectorAll('[data-faq]').forEach(other=>{other.classList.remove('active');const b=other.querySelector('.faq-question');if(b)b.setAttribute('aria-expanded','false')});if(!was){item.classList.add('active');btn.setAttribute('aria-expanded','true')}})});
+const form=document.querySelector('[data-demo-form]');if(form)form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const status=form.querySelector('.form-status');if(status)status.textContent='Thank you for your note. This portfolio demo does not send or store messages.';form.reset()});
+const news=document.querySelector('[data-newsletter]');if(news)news.addEventListener('submit',e=>{e.preventDefault();const email=news.querySelector('input');const status=document.querySelector('.newsletter-status');if(email&&email.reportValidity()&&status){status.textContent='Thank you — this concept signup is a visual demo and no email has been stored.';news.reset()}});
+document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+})();
