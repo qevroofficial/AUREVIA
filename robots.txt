@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://qevroofficial.github.io/AUREVIA/sitemap.xml
