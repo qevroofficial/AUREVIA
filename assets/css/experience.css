@@ -18,3 +18,65 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}body{background:var(--bg);c
 @media(max-width:900px){.hero{grid-template-columns:45% 55%;padding-inline:4%}.hero-visual{height:540px;border-radius:180px 180px 30px 30px}.values{grid-template-columns:repeat(3,1fr)}.ingredient-grid{grid-template-columns:repeat(2,1fr)}.atelier-section{gap:6%}.header-tools{gap:10px}}
 @media(max-width:680px){.announcement{height:28px}.header{height:72px;padding-inline:6%}.wordmark{font-size:18px}.header-tools{gap:8px}.theme-toggle{width:38px;height:38px}.nav{top:71px;background:var(--surface);border-color:var(--line);border-radius:0 0 22px 22px}.hero{display:flex;padding:0 6% 42px}.hero-copy{padding:65px 0 35px}.hero h1{font-size:clamp(60px,16vw,88px)}.hero-visual{height:420px;border-radius:170px 170px 28px 28px}.hero-foot{font-size:6px;gap:12px}.section-pad{padding:78px 7%}.intro-grid{gap:20px}.intro h2,.collection h2,.ritual h2,.journal h2{font-size:56px}.values{margin:0 3%;border-radius:28px;padding:55px 8%;grid-template-columns:1fr}.value-intro{grid-column:auto}.value-card{grid-template-columns:35px 35px 1fr}.product-grid{grid-template-columns:1fr;gap:30px}.product-image{height:420px;border-radius:22px}.quote-band{margin:0 3%;border-radius:28px;padding:75px 14px}.ritual{grid-template-columns:1fr;gap:38px}.ritual-image{height:410px;border-radius:180px 180px 26px 26px}.journal{margin:0 3%;border-radius:28px}.journal-grid{grid-template-columns:1fr}.closing{height:430px;margin-top:70px}.footer{border-radius:28px 28px 0 0}.atelier-section{grid-template-columns:1fr;padding:75px 7%;gap:35px}.atelier-art{min-height:380px;border-radius:26px}.atelier-copy h2{font-size:54px}.atelier-points{gap:8px}.atelier-point{padding:14px}.ingredient-section{margin:0 3%;padding:65px 7%;border-radius:28px}.ingredient-head{display:block}.ingredient-head p{margin-top:20px}.ingredient-grid{grid-template-columns:1fr 1fr;gap:9px}.ingredient-card{padding:18px 15px;min-height:190px;border-radius:18px}.ingredient-card h3{font-size:21px;margin-top:24px}.faq-section{grid-template-columns:1fr;gap:35px;padding:75px 8%}.faq-question{font-size:18px}.newsletter{margin:0 3% 65px;padding:55px 8%;border-radius:28px;display:block}.newsletter-form{margin-top:25px}.page-hero{padding:75px 7% 55px}.page-hero h1{font-size:62px}.page-image{height:330px;border-radius:24px;margin:0 3%}.story-layout{padding:75px 8%}.manifesto{margin:0 3%;border-radius:28px;padding:70px 8%}.principles{padding:75px 8%}.contact-layout{grid-template-columns:1fr;padding:75px 8%;gap:42px}.form-row{grid-template-columns:1fr}.footer-main{gap:22px}.back-top{right:14px;bottom:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+/* AUREVIA identity refinement — requested palette and small-screen safeguards */
+:root{
+  --bg:#F5F2E9;
+  --surface:#FFFFFF;
+  --surface-2:#EAEDE4;
+  --ink:#292B26;
+  --muted:#686D61;
+  --olive:#414B39;
+  --sage:#A5AD91;
+  --gold:#C5AA79;
+  --line:rgba(65,75,57,.18);
+}
+html[data-theme=dark]{
+  --bg:#20241F;
+  --surface:#292E27;
+  --surface-2:#343B31;
+  --ink:#F5F2E9;
+  --muted:#C0C5B8;
+  --olive:#414B39;
+  --sage:#A5AD91;
+  --gold:#C5AA79;
+  --line:rgba(245,242,233,.18);
+}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+img{height:auto}
+.hero-image,.intro-image-wrap img,.ritual-image img,.page-image img,.product-image img{height:100%}
+.hero h1{max-width:9ch}
+button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+@media(max-width:800px){
+  .nav{z-index:30;max-height:calc(100svh - 76px);overflow-y:auto}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero-copy{padding:54px 0 12px}
+  .hero-visual{width:100%;height:clamp(330px,105vw,470px);margin:0}
+  .hero-foot{position:static;margin-top:26px;flex-wrap:wrap}
+  .hero-scroll{display:none}
+  .hero h1{font-size:clamp(54px,14vw,82px);overflow-wrap:normal}
+  .hero-actions{flex-wrap:wrap;gap:16px}
+  .collection-head,.journal-head{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .newsletter-form{width:100%;flex-wrap:wrap}
+  .newsletter-form button{min-height:44px}
+}
+@media(max-width:420px){
+  .announcement{padding-inline:5%;font-size:7px;letter-spacing:.12em}
+  .announcement span:last-child{display:none}
+  .header{padding-inline:5%}
+  .wordmark{font-size:16px;letter-spacing:.16em}
+  .hero{padding-inline:5%}
+  .hero h1{font-size:clamp(50px,13.5vw,62px)}
+  .hero-description{font-size:13px}
+  .button{max-width:100%;padding:15px 17px}
+  .section-pad{padding-inline:6%}
+  .ingredient-grid{grid-template-columns:minmax(0,1fr)}
+  .atelier-points{grid-template-columns:minmax(0,1fr)}
+  .footer-bottom{flex-direction:column;gap:12px;align-items:flex-start}
+  .newsletter-form button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-image,.intro-image-wrap img,.ritual-image img,.product-image img{transition:none}
+}
